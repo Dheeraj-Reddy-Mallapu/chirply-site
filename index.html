@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chirply — Stories for Little Dreamers</title>
+  <meta name="description" content="A calm, ad-free bilingual (English & Telugu) storybook app for ages 3–5 featuring hand-crafted watercolor art, word-synced narration, interactive peeking characters, and offline reading." />
+  <link rel="icon" type="image/png" href="assets/images/chirply_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="assets/images/chirply_icon.png" alt="Chirply icon" />
+        <span class="brand-wordmark">Chirply</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#demo" data-en="Live Demo" data-te="లైవ్ డెమో">Live Demo</a>
+        <a href="#gallery" data-en="App Tour" data-te="యాప్ విశేషాలు">App Tour</a>
+        <a href="#stories" data-en="Stories" data-te="కథలు">Stories</a>
+        <a href="#safety" data-en="Kid Safety" data-te="పిల్లల భద్రత">Kid Safety</a>
+        <a href="privacy.html" data-en="Privacy" data-te="గోప్యత">Privacy</a>
+      </nav>
+      <div class="lang-pill-group" role="group" aria-label="Language switcher">
+        <button class="lang-pill active" data-set-lang="en" type="button">English</button>
+        <button class="lang-pill" data-set-lang="te" type="button">తెలుగు</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-art" aria-hidden="true"></div>
+      <div class="sparkle s1" aria-hidden="true"></div>
+      <div class="sparkle s2" aria-hidden="true"></div>
+      <div class="sparkle s3" aria-hidden="true"></div>
+      <div class="sparkle s4" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge" data-en="✨ Ages 3–5 · English & Telugu · Zero Ads" data-te="✨ 3–5 ఏళ్ల పిల్లలకు · ఇంగ్లీష్ & తెలుగు · ప్రకటనలు లేవు">
+            ✨ Ages 3–5 · English &amp; Telugu · Zero Ads
+          </div>
+          <h1 data-en="Stories for little dreamers" data-te="చిన్నారి కలల కథల లోకం">
+            Stories for little dreamers
+          </h1>
+          <p class="hero-subtitle" data-en="A cozy, ad-free bedtime storybook app with watercolor illustrations, exact word-synced narration, playful peeking friends, and calm offline reading." data-te="అందమైన బొమ్మలు, ప్రతి పదానికి సరిపోయే కథా వాచకం, తెర అంచునుంచి పలకరించే స్నేహితులు, ప్రశాంతమైన ఆఫ్‌లైన్ పఠనంతో చిన్నారుల కోసం రూపొందించిన కథల యాప్.">
+            A cozy, ad-free bedtime storybook app with watercolor illustrations, exact word-synced narration, playful peeking friends, and calm offline reading.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-cta" href="#demo" data-en="▶ Try Interactive Demo" data-te="▶ కథ డెమో చూడండి">▶ Try Interactive Demo</a>
+            <a class="btn-secondary" href="privacy.html" data-en="Privacy Policy" data-te="గోప్యతా విధానం">Privacy Policy</a>
+          </div>
+          <div class="hero-trust">
+            <span data-en="🛡️ No Ads &amp; No Tracking" data-te="🛡️ ప్రకటనలు, ట్రాకింగ్ లేవు">🛡️ No Ads &amp; No Tracking</span>
+            <span data-en="🔒 Kid-Safe Parent Guard" data-te="🔒 పిల్లల భద్రతా లాక్">🔒 Kid-Safe Parent Guard</span>
+            <span data-en="📥 Offline Ready" data-te="📥 ఆఫ్‌లైన్‌లోనూ సిద్ధం">📥 Offline Ready</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mascot-bubble" id="mascot-bubble">Hi, little dreamer! ✨</div>
+          <img class="mascot-float" id="hero-mascot" src="assets/images/mascot_chirply.png" alt="Chirply the friendly bluebird mascot — tap to say hi!" title="Tap Chirply to say hi!" />
+          <div class="phone-frame hero-phone">
+            <img id="hero-phone-img" src="assets/captures/home_en.webp" alt="Chirply app home screen screenshot" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Story Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-en="Interactive Preview" data-te="ఇంటరాక్టివ్ ప్రివ్యూ">Interactive Preview</span>
+          <h2 data-en="Read &amp; Listen: The Tortoise &amp; the Hare" data-te="చదువుతూ వినండి: తాబేలు &amp; కుందేలు">
+            Read &amp; Listen: The Tortoise &amp; the Hare
+          </h2>
+          <p class="section-lead" data-en="Switch between English and Telugu anytime. Every spoken word lights up in sync — tap any word to jump right there, turn pages, and tap the peeking tortoise!" data-te="ఎప్పుడైనా ఇంగ్లీష్, తెలుగు మధ్య మారవచ్చు. ప్రతి పదం ఆడియోతో సరిగ్గా మెరుస్తుంది — ఏ పదాన్నైనా నొక్కి అక్కడి నుంచే వినండి, పేజీలు తిప్పండి, తాబేలు మిత్రుడిని నొక్కండి!">
+            Switch between English and Telugu anytime. Every spoken word lights up in sync — tap any word to jump right there, turn pages, and tap the peeking tortoise!
+          </p>
+        </div>
+
+        <div class="demo-shell" id="demo-shell">
+          <div class="demo-topbar">
+            <div class="demo-title-wrap">
+              <h3 id="demo-title">The Tortoise &amp; the Hare</h3>
+              <div class="demo-sub" id="demo-sub">Aesop's Fables · Public Domain</div>
+            </div>
+            <div class="lang-pill-group" role="group" aria-label="Story language">
+              <button class="lang-pill active" data-set-lang="en" type="button">English</button>
+              <button class="lang-pill" data-set-lang="te" type="button">తెలుగు</button>
+            </div>
+          </div>
+
+          <div class="demo-stage">
+            <img id="demo-image" src="assets/images/story_tortoise_hare.jpg" alt="Watercolor illustration of the Tortoise and the Hare" />
+            <span class="demo-page-badge" id="demo-page-badge">1 / 23</span>
+            <span class="demo-mood-badge" id="demo-mood-badge">Sunny Meadow ☀️</span>
+          </div>
+
+          <div class="demo-text-box" id="demo-text-box" aria-live="polite">
+            Loading interactive story…
+          </div>
+
+          <div class="demo-progress-wrap">
+            <div class="demo-progress" id="demo-progress" role="slider" aria-label="Story audio progress">
+              <div class="demo-progress-fill" id="demo-progress-fill"></div>
+            </div>
+            <div class="demo-time-row">
+              <span id="demo-time-cur">0:00</span>
+              <span id="demo-time-total">3:13</span>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <button class="demo-icon-btn" id="demo-prev" type="button" aria-label="Previous page">‹</button>
+            <button class="demo-play-btn" id="demo-play" type="button" aria-label="Play narration">▶</button>
+            <button class="demo-icon-btn" id="demo-next" type="button" aria-label="Next page">›</button>
+          </div>
+          <div class="demo-status" id="demo-status">
+            Tap Play to hear full narration, or tap any word to jump right there!
+          </div>
+
+          <div class="peeker-wrap">
+            <div class="peeker-bubble" id="peeker-bubble">Slow and steady! Hi, friend!</div>
+            <button class="peeker-btn" id="peeker-btn" type="button" aria-label="Say hi to the peeking tortoise">
+              <img src="assets/images/peek_tortoise.png" alt="Friendly tortoise peeking from the edge" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Tour (Real Mobile Captures & Animated GIF) -->
+    <section class="section section-night" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-en="Real App Captures" data-te="నిజమైన యాప్ దృశ్యాలు">Real App Captures</span>
+          <h2 data-en="Designed for calm, joyful bedtime reading" data-te="ప్రశాంతమైన నిద్రవేళ పఠనం కోసం రూపొందింది">
+            Designed for calm, joyful bedtime reading
+          </h2>
+          <p class="section-lead" data-en="Captured directly from Chirply on Android — featuring live word highlighting, interactive peeking friends, bilingual Telugu UI, and a cozy Focus Mode." data-te="ఆండ్రాయిడ్ ఫోన్‌పై Chirply యాప్ నుంచి నేరుగా తీసిన స్క్రీన్‌షాట్లు మరియు యానిమేషన్.">
+            Captured directly from Chirply on Android — featuring live word highlighting, interactive peeking friends, bilingual Telugu UI, and a cozy Focus Mode.
+          </p>
+        </div>
+
+        <div class="gallery-strip">
+          <div class="gallery-item">
+            <div class="phone-frame">
+              <img src="assets/captures/reader_sync.gif" alt="Animated Chirply reader showing live word highlight and peeking tortoise" />
+            </div>
+            <h4 data-en="Live Word Sync &amp; Peekers" data-te="లైవ్ వర్డ్ సింక్ &amp; స్నేహితులు">Live Word Sync &amp; Peekers</h4>
+            <p data-en="Animated reader recording with Tortoise peeking in" data-te="తాబేలు పలకరిస్తూ అక్షరాల హైలైట్ యానిమేషన్">Animated reader recording with Tortoise peeking in</p>
+          </div>
+          <div class="gallery-item">
+            <div class="phone-frame">
+              <img src="assets/captures/welcome.webp" alt="Chirply welcome screen" />
+            </div>
+            <h4 data-en="Cozy Welcome" data-te="స్వాగత తెర">Cozy Welcome</h4>
+            <p data-en="Tap Chirply on the branch to say hello" data-te="కొమ్మపై ఉన్న Chirplyని నొక్కి హాయ్ చెప్పండి">Tap Chirply on the branch to say hello</p>
+          </div>
+          <div class="gallery-item">
+            <div class="phone-frame">
+              <img src="assets/captures/home_te.webp" alt="Chirply Telugu home screen" />
+            </div>
+            <h4 data-en="Full Telugu Experience" data-te="సంపూర్ణ తెలుగు అనుభవం">Full Telugu Experience</h4>
+            <p data-en="One-tap EN ↔ తెలుగు with bilingual search" data-te="ఒక్క నొక్కుతో EN ↔ తెలుగు మరియు ద్విభాషా సెర్చ్">One-tap EN ↔ తెలుగు with bilingual search</p>
+          </div>
+          <div class="gallery-item">
+            <div class="phone-frame">
+              <img src="assets/captures/settings.webp" alt="Chirply parent-guarded settings screen" />
+            </div>
+            <h4 data-en="Parent-Guarded Settings" data-te="పెద్దల రక్షణతో సెట్టింగులు">Parent-Guarded Settings</h4>
+            <p data-en="Double-tap or hold to unlock text &amp; theme controls" data-te="తెరవడానికి డబుల్ ట్యాప్ లేదా లాంగ్ ప్రెస్ చేయాలి">Double-tap or hold to unlock text &amp; theme controls</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Library Showcase -->
+    <section class="section" id="stories">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-en="11 Hand-Crafted Stories" data-te="11 అందమైన కథలు">11 Hand-Crafted Stories</span>
+          <h2 data-en="Timeless classics &amp; gentle originals" data-te="సుప్రసిద్ధ కథలు &amp; కొత్త చిన్ని కథలు">
+            Timeless classics &amp; gentle originals
+          </h2>
+          <p class="section-lead" data-en="Every classic story is carefully adapted from Public Domain fables and folk tales with respectful attribution to the original authors." data-te="ప్రతి కథ పబ్లిక్ డొమైన్ క్లాసిక్‌లు, పంచతంత్రం, నీతి కథల నుంచి ఆదరణతో రూపొందించబడింది.">
+            Every classic story is carefully adapted from Public Domain fables and folk tales with respectful attribution to the original authors.
+          </p>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-tile">
+            <img src="assets/images/goldilocks_p1.jpg" alt="Goldilocks and the Three Bears" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">7 Scenes</span>
+              <h3 data-en="Goldilocks &amp; the Three Bears" data-te="గోల్డీలాక్స్ &amp; మూడు ఎలుగుబంట్లు">Goldilocks &amp; the Three Bears</h3>
+              <p>English Folk Tale · Public Domain</p>
+            </div>
+          </article>
+          <article class="story-tile">
+            <img src="assets/images/story_tortoise_hare.jpg" alt="The Tortoise and the Hare" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">Demo Ready</span>
+              <h3 data-en="The Tortoise &amp; the Hare" data-te="తాబేలు &amp; కుందేలు">The Tortoise &amp; the Hare</h3>
+              <p>Aesop's Fables · Public Domain</p>
+            </div>
+          </article>
+          <article class="story-tile">
+            <img src="assets/images/story_peter_rabbit.jpg" alt="The Tale of Peter Rabbit" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">Classic</span>
+              <h3 data-en="The Tale of Peter Rabbit" data-te="పీటర్ రాబిట్ కథ">The Tale of Peter Rabbit</h3>
+              <p>Beatrix Potter (1902) · Public Domain</p>
+            </div>
+          </article>
+          <article class="story-tile">
+            <img src="assets/images/story_lion_mouse.jpg" alt="The Lion and the Mouse" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">Classic</span>
+              <h3 data-en="The Lion &amp; the Mouse" data-te="సింహం &amp; ఎలుక">The Lion &amp; the Mouse</h3>
+              <p>Aesop's Fables · Public Domain</p>
+            </div>
+          </article>
+          <article class="story-tile">
+            <img src="assets/images/story_rabbit_lion.jpg" alt="The Clever Rabbit and the Lion" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">Panchatantra</span>
+              <h3 data-en="The Rabbit &amp; the Lion" data-te="కుందేలు &amp; సింహం">The Rabbit &amp; the Lion</h3>
+              <p>Vishnu Sharma · Traditional Folk Tale</p>
+            </div>
+          </article>
+          <article class="story-tile">
+            <img src="assets/images/story_monkey_crocodile.jpg" alt="The Monkey and the Crocodile" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">Panchatantra</span>
+              <h3 data-en="The Monkey &amp; the Crocodile" data-te="కోతి &amp; మొసలి">The Monkey &amp; the Crocodile</h3>
+              <p>Vishnu Sharma · Traditional Folk Tale</p>
+            </div>
+          </article>
+          <article class="story-tile">
+            <img src="assets/images/story_golden_swan.jpg" alt="The Golden Swan" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">Folk Tale</span>
+              <h3 data-en="The Golden Swan" data-te="బంగారు హంస">The Golden Swan</h3>
+              <p>Jataka / Panchatantra Tradition</p>
+            </div>
+          </article>
+          <article class="story-tile">
+            <img src="assets/images/story_honest_cow_tiger.jpg" alt="Punyakoti: The Honest Cow and the Tiger" />
+            <div class="story-tile-body">
+              <span class="story-tile-tag">Indian Classic</span>
+              <h3 data-en="The Honest Cow &amp; the Tiger" data-te="పుణ్యకోటి: ఆవు &amp; పులి">The Honest Cow &amp; the Tiger</h3>
+              <p>Punyakoti Legend · Public Domain</p>
+            </div>
+          </article>
+        </div>
+
+        <p style="text-align:center; margin-top:28px; font-weight:700;">
+          <a href="attributions.html" data-en="View full story credits &amp; Public Domain attributions →" data-te="అన్ని కథల క్రెడిట్స్ మరియు లైసెన్స్ వివరాలు చూడండి →">
+            View full story credits &amp; Public Domain attributions →
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Kid Safety & Design Principles -->
+    <section class="section section-alt" id="safety">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-en="Built for Families" data-te="కుటుంబాల కోసం">Built for Families</span>
+          <h2 data-en="Safe, calm, and private by design" data-te="సురక్షితంగా, ప్రశాంతంగా, గోప్యంగా">
+            Safe, calm, and private by design
+          </h2>
+          <p class="section-lead" data-en="Crafted to meet Google Play Families Policy and COPPA principles from day one." data-te="మొదటి రోజు నుంచే పిల్లల భద్రత మరియు గోప్యతా నియమాలకు అనుగుణంగా రూపొందించబడింది.">
+            Crafted to meet Google Play Families Policy and COPPA principles from day one.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Zero Ads, Zero Tracking</h3>
+            <p>No ad networks, no analytics SDKs, no logins, and no personal data ever collected from children or parents.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Kid-Safe Touch Guards</h3>
+            <p>Settings require a double-tap or long-press. During playback, Focus Mode hides distracting controls and keeps the screen awake calmly.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌙</div>
+            <h3>Bedtime Quiet Mode</h3>
+            <p>Final pages gently dim to a starry night palette, and celebratory end chimes automatically mute between 6:00 PM and 6:00 AM.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📥</div>
+            <h3>Offline-First Caching</h3>
+            <p>Story illustrations and narration audio cache cleanly on the device so bedtime works smoothly on flights, road trips, or Wi-Fi off.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Zero-Scroll Pages</h3>
+            <p>Every page is carefully paced for ages 3–5 with generous typography, three reading themes (Meadow, Warm, Starry), and adjustable text size.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Bilingual EN &amp; తెలుగు</h3>
+            <p>Read together in English or Telugu with instant switching, transliterated English-keyboard search, and dedicated forced-aligned narration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/chirply_icon.png" alt="Chirply logo" />
+          <div>
+            <strong>Chirply</strong>
+            <span>Stories for little dreamers · Ages 3–5</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#demo">Live Demo</a>
+          <a href="#gallery">App Tour</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="attributions.html">Story Attributions</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Chirply · Crafted with warmth for little dreamers &amp; families.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
