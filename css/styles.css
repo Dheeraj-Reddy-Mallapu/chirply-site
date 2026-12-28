@@ -512,25 +512,31 @@ img { max-width: 100%; display: block; }
 
 .demo-text-box {
   position: relative;
-  min-height: 148px;
+  min-height: 152px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  align-content: center;
   justify-content: center;
+  column-gap: 0.28em;
+  row-gap: 0.2em;
   text-align: center;
-  padding: 24px 22px;
-  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
+  padding: 24px 28px;
+  font-size: clamp(1.15rem, 2.15vw, 1.44rem);
   font-weight: 700;
-  line-height: 1.72;
+  line-height: 1.68;
   color: var(--ink);
   transition: color 0.5s ease;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 .demo-shell.night-mode .demo-text-box {
   color: var(--night-ink);
 }
 
 .demo-word {
-  display: inline-block;
-  padding: 1px 5px;
+  display: inline;
+  padding: 2px 5px;
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease;
@@ -641,8 +647,8 @@ img { max-width: 100%; display: block; }
 /* Interactive peeking tortoise */
 .peeker-wrap {
   position: absolute;
-  right: -28px;
-  bottom: 92px;
+  right: -46px;
+  bottom: 138px;
   z-index: 12;
   display: flex;
   flex-direction: column;
