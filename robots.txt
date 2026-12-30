@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dheeraj-reddy-mallapu.github.io/chirply-site/sitemap.xml
