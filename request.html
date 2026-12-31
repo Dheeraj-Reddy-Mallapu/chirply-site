@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Story or Rhyme — Chirply</title>
+  <meta name="description" content="Anonymously suggest a bedtime story, rhyme, or feature idea for Chirply — no email, no login, completely private." />
+  <link rel="icon" type="image/png" href="assets/images/chirply_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .req-shell {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 60px rgba(42, 27, 88, 0.12);
+      border: 1.5px solid rgba(107, 78, 230, 0.12);
+    }
+    .req-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .req-pill {
+      border: 1.5px solid rgba(107, 78, 230, 0.22);
+      background: #f6f3ff;
+      color: #36256b;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .req-pill.active {
+      background: #6b4ee6;
+      border-color: #6b4ee6;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(107, 78, 230, 0.26);
+    }
+    .req-field {
+      margin-top: 20px;
+    }
+    .req-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #2f205c;
+      margin-bottom: 6px;
+    }
+    .req-input, .req-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'Nunito', 'Noto Sans Telugu', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #261a4a;
+      background: #faf8ff;
+      border: 1.5px solid rgba(107, 78, 230, 0.2);
+      border-radius: 16px;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .req-input:focus, .req-textarea:focus {
+      border-color: #6b4ee6;
+      background: #ffffff;
+    }
+    .req-textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+    .req-note {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: #6b618a;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .req-success {
+      text-align: center;
+      padding: 24px 10px;
+    }
+    .req-success h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      color: #2f205c;
+      margin: 12px 0 8px;
+    }
+    .req-success p {
+      color: #5e547a;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .req-warn {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: #c04848;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="assets/images/chirply_icon.png" alt="Chirply icon" />
+        <span class="brand-wordmark">Chirply</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#demo">Live Demo</a>
+        <a href="index.html#stories">Stories</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 48px; padding-bottom: 72px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 28px;">
+        <span class="eyebrow">Anonymous Suggestion Box</span>
+        <h1>Request a Story, Rhyme, or Feature</h1>
+        <p class="section-lead">Share an idea for a classic tale, Telugu rhyme, lullaby, or app feature. No name, email, or login required.</p>
+      </div>
+
+      <div class="req-shell">
+        <form id="request-form">
+          <div>
+            <span class="req-label">What would you like to suggest?</span>
+            <div class="req-pills" id="type-pills">
+              <button type="button" class="req-pill active" data-value="Story">📖 Story</button>
+              <button type="button" class="req-pill" data-value="Rhyme">🎵 Rhyme / Lullaby</button>
+              <button type="button" class="req-pill" data-value="Feature">✨ Feature / Idea</button>
+            </div>
+          </div>
+
+          <div class="req-field">
+            <span class="req-label">Preferred language</span>
+            <div class="req-pills" id="lang-pills">
+              <button type="button" class="req-pill active" data-value="English">English</button>
+              <button type="button" class="req-pill" data-value="Telugu">తెలుగు (Telugu)</button>
+              <button type="button" class="req-pill" data-value="Both">Both</button>
+            </div>
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="req-title">Title or short idea <span style="font-weight:600;color:#857ca0;">(optional)</span></label>
+            <input class="req-input" id="req-title" type="text" maxlength="120" placeholder="e.g., The Ant and the Grasshopper / బుజ్జి మేక..." />
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="req-details">Details</label>
+            <textarea class="req-textarea" id="req-details" required maxlength="1000" placeholder="Tell us a little about the story, rhyme, or feature you'd love to see in Chirply!"></textarea>
+          </div>
+
+          <p class="req-note">🔒 100% anonymous — no email, name, or personal data is collected.</p>
+          <p class="req-warn" id="req-warn"></p>
+
+          <button class="btn-cta" type="submit" id="req-submit" style="width:100%; margin-top:18px; justify-content:center; border:none; cursor:pointer;">
+            Send Idea ✨
+          </button>
+        </form>
+
+        <div class="req-success" id="req-success" style="display:none;">
+          <img src="assets/images/mascot_chirply.png" alt="Chirply" width="96" height="96" style="object-fit:contain;" />
+          <h3>Thank you! ✨</h3>
+          <p>Your idea has been sent anonymously to Chirply. We love hearing from parents and families!</p>
+          <button class="btn-secondary" type="button" id="req-again" style="cursor:pointer;">Send another idea</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2026 Chirply · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Replace these 4 values with your Google Form action URL and entry IDs:
+    // 1. Create a Google Form (leave "Collect email addresses" OFF for anonymity)
+    // 2. Add 4 short-answer/paragraph fields: Type, Language, Title, Details
+    // 3. Click "Get pre-filled link", fill dummy text, copy the URL to read entry.XXXX IDs
+    const GOOGLE_FORM_ACTION_URL = '';
+    const ENTRY_TYPE     = 'entry.1000001';
+    const ENTRY_LANGUAGE = 'entry.1000002';
+    const ENTRY_TITLE    = 'entry.1000003';
+    const ENTRY_DETAILS  = 'entry.1000004';
+
+    let selectedType = 'Story';
+    let selectedLang = 'English';
+
+    function bindPills(containerId, onPick) {
+      const wrap = document.getElementById(containerId);
+      wrap.querySelectorAll('.req-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wrap.querySelectorAll('.req-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          onPick(btn.dataset.value);
+        });
+      });
+    }
+
+    bindPills('type-pills', (v) => { selectedType = v; });
+    bindPills('lang-pills', (v) => { selectedLang = v; });
+
+    const form = document.getElementById('request-form');
+    const success = document.getElementById('req-success');
+    const warn = document.getElementById('req-warn');
+    const submitBtn = document.getElementById('req-submit');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      warn.style.display = 'none';
+      const title = document.getElementById('req-title').value.trim();
+      const details = document.getElementById('req-details').value.trim();
+      if (!details) return;
+
+      if (!GOOGLE_FORM_ACTION_URL) {
+        // Fallback when Google Form endpoint isn't wired yet
+        warn.textContent = 'Form setup is almost complete — please try again shortly!';
+        warn.style.display = 'block';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      const body = new URLSearchParams();
+      body.append(ENTRY_TYPE, selectedType);
+      body.append(ENTRY_LANGUAGE, selectedLang);
+      body.append(ENTRY_TITLE, title);
+      body.append(ENTRY_DETAILS, details);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+        form.style.display = 'none';
+        success.style.display = 'block';
+        form.reset();
+      } catch (err) {
+        warn.textContent = 'Could not send right now. Please check your connection and try again.';
+        warn.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Idea ✨';
+      }
+    });
+
+    document.getElementById('req-again').addEventListener('click', () => {
+      success.style.display = 'none';
+      form.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
